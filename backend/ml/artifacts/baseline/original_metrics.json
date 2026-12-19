@@ -1,0 +1,97 @@
+{
+  "final_model": "Logistic Regression",
+  "dataset_records": 62000,
+  "training_records": 49600,
+  "testing_records": 12400,
+  "num_features": 20,
+  "test_metrics": {
+    "accuracy": 0.8880645161290323,
+    "precision": 0.8028577345206047,
+    "recall": 0.8989102712728959,
+    "specificity": 0.8822802027946086,
+    "f1_score": 0.8481732662437104,
+    "roc_auc": 0.9622903383391682,
+    "confusion_matrix": {
+      "true_negative": 7135,
+      "false_positive": 952,
+      "false_negative": 436,
+      "true_positive": 3877
+    }
+  },
+  "model_comparison": [
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc_mean": 0.9608946554811134,
+      "cv_roc_auc_std": 0.0014512959325870627,
+      "accuracy": 0.8880645161290323,
+      "precision": 0.8028577345206047,
+      "recall": 0.8989102712728959,
+      "specificity": 0.8822802027946086,
+      "f1_score": 0.8481732662437104,
+      "roc_auc": 0.9622903383391682,
+      "train_time_seconds": 1.46
+    },
+    {
+      "model": "Gradient Boosting (HistGB)",
+      "cv_roc_auc_mean": 0.9554096275709432,
+      "cv_roc_auc_std": 0.0015893846332362999,
+      "accuracy": 0.8826612903225807,
+      "precision": 0.795614398014067,
+      "recall": 0.8917226988175284,
+      "specificity": 0.8778286138246568,
+      "f1_score": 0.8409314529353886,
+      "roc_auc": 0.9574480870865532,
+      "train_time_seconds": 8.41
+    },
+    {
+      "model": "SVM (RBF, trained on 8,000-row subsample)",
+      "cv_roc_auc_mean": NaN,
+      "cv_roc_auc_std": NaN,
+      "accuracy": 0.8746774193548387,
+      "precision": 0.7853154084798345,
+      "recall": 0.8803616971945282,
+      "specificity": 0.8716458513663905,
+      "f1_score": 0.830126803672934,
+      "roc_auc": 0.9528338511820974,
+      "train_time_seconds": 7.5
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc_mean": 0.9459633134798647,
+      "cv_roc_auc_std": 0.0024274955222212467,
+      "accuracy": 0.8723387096774193,
+      "precision": 0.7872474747474747,
+      "recall": 0.8673776953396708,
+      "specificity": 0.8749845430938543,
+      "f1_score": 0.8253723110865968,
+      "roc_auc": 0.9487788019179667,
+      "train_time_seconds": 6.18
+    },
+    {
+      "model": "K-Nearest Neighbors",
+      "cv_roc_auc_mean": 0.9005390500846279,
+      "cv_roc_auc_std": 0.002332813348619712,
+      "accuracy": 0.7687903225806452,
+      "precision": 0.9237983587338804,
+      "recall": 0.3654069093438442,
+      "specificity": 0.9839248176085075,
+      "f1_score": 0.5236750290745971,
+      "roc_auc": 0.9060043783648786,
+      "train_time_seconds": 3.28
+    },
+    {
+      "model": "Decision Tree",
+      "cv_roc_auc_mean": 0.8809940841289666,
+      "cv_roc_auc_std": 0.0027071775636187158,
+      "accuracy": 0.8076612903225806,
+      "precision": 0.6941200161095449,
+      "recall": 0.7992116856016693,
+      "specificity": 0.8121676765178681,
+      "f1_score": 0.7429679922405431,
+      "roc_auc": 0.8868412981926123,
+      "train_time_seconds": 1.93
+    }
+  ],
+  "selection_criterion": "Highest test ROC-AUC among tuned candidates; recall used as tiebreaker.",
+  "trained_at_unix": 1792994283
+}

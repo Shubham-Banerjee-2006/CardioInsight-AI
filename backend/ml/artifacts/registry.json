@@ -1,0 +1,14 @@
+{
+  "versions": [
+    {
+      "version": "1.0.0",
+      "model_name": "Logistic Regression",
+      "decision": "baseline_retained",
+      "created_at": "2026-12-18T07:30:48.209413+00:00",
+      "path": "v1.0.0",
+      "test_roc_auc": 0.9622977639615966,
+      "test_pr_auc": 0.935563507276215
+    }
+  ],
+  "active_version": "1.0.0"
+}

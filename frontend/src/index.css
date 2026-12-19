@@ -1,0 +1,27 @@
+@import "@fontsource-variable/inter";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-slate-50 font-sans text-slate-800 antialiased; }
+  h1, h2, h3 { @apply text-navy-900 tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-teal-600 ring-offset-2 ring-offset-white; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-55; min-height: 2.5rem; }
+  .btn-primary { @apply bg-navy-900 text-white hover:bg-navy-700; }
+  .btn-accent { @apply bg-teal-700 text-white hover:bg-teal-800; }
+  .btn-secondary { @apply border border-slate-300 bg-white text-navy-900 hover:bg-slate-50; }
+  .btn-ghost { @apply text-navy-800 hover:bg-navy-50; }
+  .btn-danger { @apply bg-danger-600 text-white hover:bg-danger-700; }
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+  .input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 disabled:bg-slate-100; min-height: 2.5rem; }
+  .input-error { @apply border-danger-500; }
+  .label { @apply mb-1 block text-sm font-medium text-navy-900; }
+  .skeleton { @apply relative overflow-hidden rounded-md bg-slate-200/70; }
+  .skeleton::after { content: ""; @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent; animation: shimmer 1.4s infinite; }
+}

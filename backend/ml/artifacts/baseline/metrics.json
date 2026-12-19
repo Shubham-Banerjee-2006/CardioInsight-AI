@@ -1,0 +1,151 @@
+{
+  "selected_model": "Logistic Regression",
+  "train_rows": 49600,
+  "test_rows": 12400,
+  "selection": "5-fold stratified CV ROC-AUC on training rows only",
+  "threshold_selection": "max F1 on out-of-fold training predictions",
+  "improved_model_test": {
+    "threshold": 0.4400000000000002,
+    "accuracy": 0.8936290322580646,
+    "precision": 0.8400726942298955,
+    "recall": 0.8574078367725481,
+    "specificity": 0.9129467045876097,
+    "f1_score": 0.8486517498565691,
+    "roc_auc": 0.9622977639615966,
+    "pr_auc": 0.935563507276215,
+    "brier_score": 0.07424485941201599,
+    "confusion_matrix": {
+      "true_negative": 7383,
+      "false_positive": 704,
+      "false_negative": 615,
+      "true_positive": 3698
+    }
+  },
+  "improved_model_test_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.8945161290322581,
+    "precision": 0.859880239520958,
+    "recall": 0.8323672617667517,
+    "specificity": 0.9276616792382837,
+    "f1_score": 0.8459000942507069,
+    "roc_auc": 0.9622977639615966,
+    "pr_auc": 0.935563507276215,
+    "brier_score": 0.07424485941201599,
+    "confusion_matrix": {
+      "true_negative": 7502,
+      "false_positive": 585,
+      "false_negative": 723,
+      "true_positive": 3590
+    }
+  },
+  "original_model_test_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.8880645161290323,
+    "precision": 0.8028577345206047,
+    "recall": 0.8989102712728959,
+    "specificity": 0.8822802027946086,
+    "f1_score": 0.8481732662437104,
+    "roc_auc": 0.9622903383391682,
+    "pr_auc": 0.9355559637275807,
+    "brier_score": 0.07890971924390122,
+    "confusion_matrix": {
+      "true_negative": 7135,
+      "false_positive": 952,
+      "false_negative": 436,
+      "true_positive": 3877
+    }
+  },
+  "calibration_test": [
+    {
+      "bin": "0.0-0.1",
+      "n": 5914,
+      "mean_predicted": 0.018472600495545652,
+      "observed_rate": 0.014034494420020291
+    },
+    {
+      "bin": "0.1-0.2",
+      "n": 873,
+      "mean_predicted": 0.14533182366112685,
+      "observed_rate": 0.14776632302405499
+    },
+    {
+      "bin": "0.2-0.3",
+      "n": 589,
+      "mean_predicted": 0.2481515286510841,
+      "observed_rate": 0.2614601018675722
+    },
+    {
+      "bin": "0.3-0.4",
+      "n": 439,
+      "mean_predicted": 0.3515905302949346,
+      "observed_rate": 0.38496583143507973
+    },
+    {
+      "bin": "0.4-0.5",
+      "n": 410,
+      "mean_predicted": 0.4480051664797574,
+      "observed_rate": 0.4585365853658537
+    },
+    {
+      "bin": "0.5-0.6",
+      "n": 416,
+      "mean_predicted": 0.5509314414306813,
+      "observed_rate": 0.5961538461538461
+    },
+    {
+      "bin": "0.6-0.7",
+      "n": 398,
+      "mean_predicted": 0.6496837024775034,
+      "observed_rate": 0.6482412060301508
+    },
+    {
+      "bin": "0.7-0.8",
+      "n": 466,
+      "mean_predicted": 0.7510879905112036,
+      "observed_rate": 0.721030042918455
+    },
+    {
+      "bin": "0.8-0.9",
+      "n": 636,
+      "mean_predicted": 0.8543268165907606,
+      "observed_rate": 0.8427672955974843
+    },
+    {
+      "bin": "0.9-1.0",
+      "n": 2259,
+      "mean_predicted": 0.9743692176659305,
+      "observed_rate": 0.9791943337760071
+    }
+  ],
+  "candidates": [
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc_mean": 0.9608927148387387,
+      "cv_roc_auc_std": 0.0016455338162663614,
+      "best_params": "{\"model__C\": 10}",
+      "seconds": 3.0
+    },
+    {
+      "model": "HistGradientBoosting",
+      "cv_roc_auc_mean": 0.956225830253741,
+      "cv_roc_auc_std": 0.0018655488330405312,
+      "best_params": "{\"model__max_iter\": 200, \"model__max_depth\": 5, \"model__learning_rate\": 0.1, \"model__l2_regularization\": 0}",
+      "seconds": 49.8
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc_mean": 0.9471859416512041,
+      "cv_roc_auc_std": 0.0023123798522857917,
+      "best_params": "{\"model__min_samples_leaf\": 5, \"model__max_depth\": null}",
+      "seconds": 173.2
+    },
+    {
+      "model": "Extra Trees",
+      "cv_roc_auc_mean": 0.9381216419305,
+      "cv_roc_auc_std": 0.003002219954529986,
+      "best_params": "{\"model__min_samples_leaf\": 2, \"model__max_depth\": null}",
+      "seconds": 135.9
+    }
+  ],
+  "sklearn_version": "1.8.0"
+}

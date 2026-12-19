@@ -1,0 +1,753 @@
+{
+  "version": "1.0.0",
+  "selected_model": "Logistic Regression",
+  "decision": "baseline_retained",
+  "selection_rule": "A challenger replaces the existing Logistic Regression only if its paired CV ROC-AUC gain over it exceeds 2 standard errors and 0.001 (same stratified folds, train rows only).",
+  "protocol": {
+    "split": "stratified 80/20, seed 42",
+    "cv": "5-fold stratified on training rows",
+    "threshold_selection": "max F1 on out-of-fold training predictions",
+    "test_set_use": "evaluated once after all decisions were frozen"
+  },
+  "baseline_cv_roc_auc": {
+    "mean": 0.9608927148387387,
+    "std": 0.0018397627362231168
+  },
+  "candidates": [
+    {
+      "model": "Logistic Regression + L1 feature selection",
+      "cv_roc_auc_mean": 0.9609068702290863,
+      "cv_roc_auc_std": 0.0018376695405605378,
+      "paired_diff_vs_baseline": 1.415539034765878e-05,
+      "paired_diff_se": 4.473294378114486e-06,
+      "best_params": "{\"model__C\": 1}",
+      "seconds": 10.7
+    },
+    {
+      "model": "Logistic Regression",
+      "cv_roc_auc_mean": 0.9608927148387387,
+      "cv_roc_auc_std": 0.0018397627362231168,
+      "paired_diff_vs_baseline": 0.0,
+      "paired_diff_se": 0.0,
+      "best_params": "{\"model__C\": 10}",
+      "seconds": 2.4
+    },
+    {
+      "model": "Logistic Regression + engineered features",
+      "cv_roc_auc_mean": 0.9608795546231648,
+      "cv_roc_auc_std": 0.0017973446064944595,
+      "paired_diff_vs_baseline": -1.3160215573937429e-05,
+      "paired_diff_se": 2.3308524294188808e-05,
+      "best_params": "{\"model__C\": 1}",
+      "seconds": 2.2
+    },
+    {
+      "model": "CatBoost",
+      "cv_roc_auc_mean": 0.9597902219879334,
+      "cv_roc_auc_std": 0.002087975366479566,
+      "paired_diff_vs_baseline": -0.0011024928508052366,
+      "paired_diff_se": 0.0002446792618920756,
+      "best_params": "{\"model__learning_rate\": 0.1, \"model__l2_leaf_reg\": 5, \"model__depth\": 3}",
+      "seconds": 21.9
+    },
+    {
+      "model": "SVM (RBF, 8k-row subsample)",
+      "cv_roc_auc_mean": 0.9593363983564552,
+      "cv_roc_auc_std": 0.0016615045764089942,
+      "paired_diff_vs_baseline": -0.001556316482283404,
+      "paired_diff_se": 0.00014610943903508973,
+      "best_params": "{\"model__gamma\": 0.01, \"model__C\": 3}",
+      "seconds": 147.8
+    },
+    {
+      "model": "XGBoost",
+      "cv_roc_auc_mean": 0.9580826798200264,
+      "cv_roc_auc_std": 0.002170752201558082,
+      "paired_diff_vs_baseline": -0.0028100350187122646,
+      "paired_diff_se": 0.0002698087995060258,
+      "best_params": "{\"model__subsample\": 1.0, \"model__reg_lambda\": 1, \"model__max_depth\": 3, \"model__learning_rate\": 0.1}",
+      "seconds": 11.9
+    },
+    {
+      "model": "LightGBM",
+      "cv_roc_auc_mean": 0.9573572678367629,
+      "cv_roc_auc_std": 0.0020154938037266665,
+      "paired_diff_vs_baseline": -0.003535447001975789,
+      "paired_diff_se": 0.0002210649297868516,
+      "best_params": "{\"model__reg_lambda\": 0, \"model__num_leaves\": 15, \"model__min_child_samples\": 20, \"model__learning_rate\": 0.06}",
+      "seconds": 18.2
+    },
+    {
+      "model": "HistGradientBoosting",
+      "cv_roc_auc_mean": 0.9561832046292145,
+      "cv_roc_auc_std": 0.0020457024405712084,
+      "paired_diff_vs_baseline": -0.004709510209524104,
+      "paired_diff_se": 0.00030273245550719577,
+      "best_params": "{\"model__max_iter\": 200, \"model__max_depth\": 5, \"model__learning_rate\": 0.1, \"model__l2_regularization\": 0}",
+      "seconds": 449.4
+    },
+    {
+      "model": "Random Forest",
+      "cv_roc_auc_mean": 0.947191720394083,
+      "cv_roc_auc_std": 0.002576634763410438,
+      "paired_diff_vs_baseline": -0.013700994444655622,
+      "paired_diff_se": 0.0005465788220662714,
+      "best_params": "{\"model__min_samples_leaf\": 5, \"model__max_depth\": null}",
+      "seconds": 96.6
+    },
+    {
+      "model": "Extra Trees",
+      "cv_roc_auc_mean": 0.9357190333933909,
+      "cv_roc_auc_std": 0.0035084639358317687,
+      "paired_diff_vs_baseline": -0.025173681445347727,
+      "paired_diff_se": 0.000890759446292456,
+      "best_params": "{\"model__min_samples_leaf\": 5, \"model__max_depth\": null}",
+      "seconds": 75.5
+    }
+  ],
+  "calibration_comparison": [
+    {
+      "method": "none",
+      "brier": 0.07543649852545618,
+      "log_loss": 0.23866232826102535
+    },
+    {
+      "method": "sigmoid",
+      "brier": 0.07544016103329519,
+      "log_loss": 0.23869679473124808
+    },
+    {
+      "method": "isotonic",
+      "brier": 0.07547320414366351,
+      "log_loss": 0.23960268075482294
+    }
+  ],
+  "calibration_adopted": "none",
+  "class_balance_train": {
+    "positives": 17254,
+    "negatives": 32346,
+    "positive_rate": 0.34786290322580643,
+    "imbalance_ratio": 1.8746957227309609
+  },
+  "test": {
+    "threshold": 0.44,
+    "accuracy": 0.8936290322580646,
+    "precision": 0.8400726942298955,
+    "recall": 0.8574078367725481,
+    "specificity": 0.9129467045876097,
+    "f1": 0.8486517498565691,
+    "roc_auc": 0.9622977639615966,
+    "pr_auc": 0.935563507276215,
+    "brier": 0.07424485941201599,
+    "log_loss": 0.23498663797363273,
+    "confusion_matrix": {
+      "tn": 7383,
+      "fp": 704,
+      "fn": 615,
+      "tp": 3698
+    }
+  },
+  "test_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.8945161290322581,
+    "precision": 0.859880239520958,
+    "recall": 0.8323672617667517,
+    "specificity": 0.9276616792382837,
+    "f1": 0.8459000942507069,
+    "roc_auc": 0.9622977639615966,
+    "pr_auc": 0.935563507276215,
+    "brier": 0.07424485941201599,
+    "log_loss": 0.23498663797363273,
+    "confusion_matrix": {
+      "tn": 7502,
+      "fp": 585,
+      "fn": 723,
+      "tp": 3590
+    }
+  },
+  "test_roc_auc_95ci": [
+    0.9594365978628976,
+    0.9649232187378455
+  ],
+  "existing_model_test": {
+    "threshold": 0.4400000000000002,
+    "accuracy": 0.8936290322580646,
+    "precision": 0.8400726942298955,
+    "recall": 0.8574078367725481,
+    "specificity": 0.9129467045876097,
+    "f1": 0.8486517498565691,
+    "roc_auc": 0.9622977639615966,
+    "pr_auc": 0.935563507276215,
+    "brier": 0.07424485941201599,
+    "log_loss": 0.23498663797363273,
+    "confusion_matrix": {
+      "tn": 7383,
+      "fp": 704,
+      "fn": 615,
+      "tp": 3698
+    }
+  },
+  "original_model_test_at_0.5": {
+    "threshold": 0.5,
+    "accuracy": 0.8880645161290323,
+    "precision": 0.8028577345206047,
+    "recall": 0.8989102712728959,
+    "specificity": 0.8822802027946086,
+    "f1": 0.8481732662437104,
+    "roc_auc": 0.9622903383391682,
+    "pr_auc": 0.9355559637275807,
+    "brier": 0.07890971924390122,
+    "log_loss": 0.24986770836664252,
+    "confusion_matrix": {
+      "tn": 7135,
+      "fp": 952,
+      "fn": 436,
+      "tp": 3877
+    }
+  },
+  "baseline_equivalence": {
+    "max_abs_prob_diff_refit_vs_existing": 7.771561172376096e-16
+  },
+  "curves": {
+    "roc": [
+      {
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "x": 0.0019,
+        "y": 0.4081
+      },
+      {
+        "x": 0.0037,
+        "y": 0.4575
+      },
+      {
+        "x": 0.0057,
+        "y": 0.5078
+      },
+      {
+        "x": 0.0078,
+        "y": 0.546
+      },
+      {
+        "x": 0.01,
+        "y": 0.5743
+      },
+      {
+        "x": 0.0122,
+        "y": 0.5966
+      },
+      {
+        "x": 0.0148,
+        "y": 0.6181
+      },
+      {
+        "x": 0.0172,
+        "y": 0.6327
+      },
+      {
+        "x": 0.0198,
+        "y": 0.6457
+      },
+      {
+        "x": 0.0228,
+        "y": 0.6578
+      },
+      {
+        "x": 0.0255,
+        "y": 0.6712
+      },
+      {
+        "x": 0.0284,
+        "y": 0.6854
+      },
+      {
+        "x": 0.0309,
+        "y": 0.6981
+      },
+      {
+        "x": 0.0331,
+        "y": 0.712
+      },
+      {
+        "x": 0.0357,
+        "y": 0.7218
+      },
+      {
+        "x": 0.0381,
+        "y": 0.7329
+      },
+      {
+        "x": 0.0418,
+        "y": 0.7436
+      },
+      {
+        "x": 0.0444,
+        "y": 0.7565
+      },
+      {
+        "x": 0.0472,
+        "y": 0.7651
+      },
+      {
+        "x": 0.0509,
+        "y": 0.7742
+      },
+      {
+        "x": 0.0538,
+        "y": 0.7851
+      },
+      {
+        "x": 0.0563,
+        "y": 0.7971
+      },
+      {
+        "x": 0.0594,
+        "y": 0.805
+      },
+      {
+        "x": 0.0641,
+        "y": 0.8138
+      },
+      {
+        "x": 0.0678,
+        "y": 0.8215
+      },
+      {
+        "x": 0.0715,
+        "y": 0.8314
+      },
+      {
+        "x": 0.0749,
+        "y": 0.8372
+      },
+      {
+        "x": 0.0799,
+        "y": 0.8447
+      },
+      {
+        "x": 0.0836,
+        "y": 0.8528
+      },
+      {
+        "x": 0.0879,
+        "y": 0.8581
+      },
+      {
+        "x": 0.0925,
+        "y": 0.8651
+      },
+      {
+        "x": 0.0966,
+        "y": 0.8734
+      },
+      {
+        "x": 0.1014,
+        "y": 0.878
+      },
+      {
+        "x": 0.107,
+        "y": 0.8852
+      },
+      {
+        "x": 0.1107,
+        "y": 0.8915
+      },
+      {
+        "x": 0.1145,
+        "y": 0.8968
+      },
+      {
+        "x": 0.1214,
+        "y": 0.9022
+      },
+      {
+        "x": 0.127,
+        "y": 0.908
+      },
+      {
+        "x": 0.1311,
+        "y": 0.9133
+      },
+      {
+        "x": 0.1363,
+        "y": 0.9182
+      },
+      {
+        "x": 0.146,
+        "y": 0.923
+      },
+      {
+        "x": 0.1516,
+        "y": 0.9277
+      },
+      {
+        "x": 0.1573,
+        "y": 0.9332
+      },
+      {
+        "x": 0.1633,
+        "y": 0.9376
+      },
+      {
+        "x": 0.1709,
+        "y": 0.9416
+      },
+      {
+        "x": 0.1781,
+        "y": 0.9471
+      },
+      {
+        "x": 0.1896,
+        "y": 0.952
+      },
+      {
+        "x": 0.1983,
+        "y": 0.9559
+      },
+      {
+        "x": 0.2098,
+        "y": 0.9601
+      },
+      {
+        "x": 0.2264,
+        "y": 0.9643
+      },
+      {
+        "x": 0.241,
+        "y": 0.9685
+      },
+      {
+        "x": 0.2578,
+        "y": 0.9729
+      },
+      {
+        "x": 0.2677,
+        "y": 0.9768
+      },
+      {
+        "x": 0.285,
+        "y": 0.981
+      },
+      {
+        "x": 0.3023,
+        "y": 0.9849
+      },
+      {
+        "x": 0.325,
+        "y": 0.9889
+      },
+      {
+        "x": 0.3586,
+        "y": 0.9928
+      },
+      {
+        "x": 0.4354,
+        "y": 0.9963
+      },
+      {
+        "x": 1.0,
+        "y": 1.0
+      }
+    ],
+    "pr": [
+      {
+        "x": 1.0,
+        "y": 0.3478
+      },
+      {
+        "x": 1.0,
+        "y": 0.3538
+      },
+      {
+        "x": 1.0,
+        "y": 0.36
+      },
+      {
+        "x": 1.0,
+        "y": 0.3664
+      },
+      {
+        "x": 1.0,
+        "y": 0.3731
+      },
+      {
+        "x": 1.0,
+        "y": 0.38
+      },
+      {
+        "x": 1.0,
+        "y": 0.3872
+      },
+      {
+        "x": 1.0,
+        "y": 0.3946
+      },
+      {
+        "x": 1.0,
+        "y": 0.4024
+      },
+      {
+        "x": 1.0,
+        "y": 0.4104
+      },
+      {
+        "x": 1.0,
+        "y": 0.4188
+      },
+      {
+        "x": 1.0,
+        "y": 0.4275
+      },
+      {
+        "x": 1.0,
+        "y": 0.4366
+      },
+      {
+        "x": 1.0,
+        "y": 0.4461
+      },
+      {
+        "x": 1.0,
+        "y": 0.456
+      },
+      {
+        "x": 1.0,
+        "y": 0.4664
+      },
+      {
+        "x": 0.9998,
+        "y": 0.4771
+      },
+      {
+        "x": 0.9995,
+        "y": 0.4883
+      },
+      {
+        "x": 0.9995,
+        "y": 0.5003
+      },
+      {
+        "x": 0.9995,
+        "y": 0.5128
+      },
+      {
+        "x": 0.9986,
+        "y": 0.5254
+      },
+      {
+        "x": 0.9974,
+        "y": 0.5386
+      },
+      {
+        "x": 0.9961,
+        "y": 0.5524
+      },
+      {
+        "x": 0.9944,
+        "y": 0.5668
+      },
+      {
+        "x": 0.9933,
+        "y": 0.5824
+      },
+      {
+        "x": 0.9917,
+        "y": 0.5985
+      },
+      {
+        "x": 0.9893,
+        "y": 0.6152
+      },
+      {
+        "x": 0.9852,
+        "y": 0.6317
+      },
+      {
+        "x": 0.981,
+        "y": 0.6493
+      },
+      {
+        "x": 0.974,
+        "y": 0.6662
+      },
+      {
+        "x": 0.9673,
+        "y": 0.6845
+      },
+      {
+        "x": 0.9622,
+        "y": 0.7052
+      },
+      {
+        "x": 0.9532,
+        "y": 0.7244
+      },
+      {
+        "x": 0.9432,
+        "y": 0.7444
+      },
+      {
+        "x": 0.9297,
+        "y": 0.7631
+      },
+      {
+        "x": 0.9172,
+        "y": 0.7841
+      },
+      {
+        "x": 0.8994,
+        "y": 0.8024
+      },
+      {
+        "x": 0.8794,
+        "y": 0.8203
+      },
+      {
+        "x": 0.8581,
+        "y": 0.8385
+      },
+      {
+        "x": 0.8361,
+        "y": 0.8578
+      },
+      {
+        "x": 0.8089,
+        "y": 0.8736
+      },
+      {
+        "x": 0.7788,
+        "y": 0.8877
+      },
+      {
+        "x": 0.748,
+        "y": 0.9029
+      },
+      {
+        "x": 0.7155,
+        "y": 0.9176
+      },
+      {
+        "x": 0.6796,
+        "y": 0.9296
+      },
+      {
+        "x": 0.6453,
+        "y": 0.9456
+      },
+      {
+        "x": 0.6079,
+        "y": 0.9594
+      },
+      {
+        "x": 0.5681,
+        "y": 0.9711
+      },
+      {
+        "x": 0.5242,
+        "y": 0.9779
+      },
+      {
+        "x": 0.4786,
+        "y": 0.9819
+      },
+      {
+        "x": 0.4345,
+        "y": 0.9905
+      },
+      {
+        "x": 0.3877,
+        "y": 0.9941
+      },
+      {
+        "x": 0.3399,
+        "y": 0.9959
+      },
+      {
+        "x": 0.2917,
+        "y": 0.9968
+      },
+      {
+        "x": 0.2437,
+        "y": 1.0
+      },
+      {
+        "x": 0.195,
+        "y": 1.0
+      },
+      {
+        "x": 0.1463,
+        "y": 1.0
+      },
+      {
+        "x": 0.0976,
+        "y": 1.0
+      },
+      {
+        "x": 0.0489,
+        "y": 1.0
+      },
+      {
+        "x": 0.0,
+        "y": 1.0
+      }
+    ],
+    "calibration": [
+      {
+        "predicted": 0.0185,
+        "observed": 0.014
+      },
+      {
+        "predicted": 0.1453,
+        "observed": 0.1478
+      },
+      {
+        "predicted": 0.2482,
+        "observed": 0.2615
+      },
+      {
+        "predicted": 0.3516,
+        "observed": 0.385
+      },
+      {
+        "predicted": 0.448,
+        "observed": 0.4585
+      },
+      {
+        "predicted": 0.5509,
+        "observed": 0.5962
+      },
+      {
+        "predicted": 0.6497,
+        "observed": 0.6482
+      },
+      {
+        "predicted": 0.7511,
+        "observed": 0.721
+      },
+      {
+        "predicted": 0.8543,
+        "observed": 0.8428
+      },
+      {
+        "predicted": 0.9744,
+        "observed": 0.9792
+      }
+    ],
+    "probability_histogram": [
+      5914,
+      873,
+      589,
+      439,
+      410,
+      416,
+      398,
+      466,
+      636,
+      2259
+    ]
+  },
+  "caveat": "Dataset provenance is unverified and the data appear to be synthetic (no missing values or duplicates, smooth distributions). Results describe fit to this dataset only and are not clinical validation.",
+  "train_minutes": 14.0
+}

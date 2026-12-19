@@ -1,0 +1,29 @@
+# Runtime dependencies (pinned to the versions the test-suite was run against)
+fastapi==0.168.3
+uvicorn[standard]==0.54.0
+gunicorn==27.0.1
+pydantic==2.13.5
+pydantic-settings==2.16.4
+email-validator==2.4.0
+python-multipart==0.0.32
+sqlalchemy==2.1.10
+alembic==1.20.1
+psycopg2-binary==2.9.13
+argon2-cffi==25.1.0
+PyJWT==2.15.0
+Authlib==1.9.12
+itsdangerous==2.2.0
+httpx==0.29.0
+# machine learning
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+joblib==1.6.0
+xgboost==3.4.1
+lightgbm==4.7.0
+catboost==1.2.10
+shap==0.54.1
+# reports
+reportlab==5.0.1
+openpyxl==3.1.5
+matplotlib==3.11.2

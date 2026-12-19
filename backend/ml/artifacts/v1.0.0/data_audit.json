@@ -1,0 +1,104 @@
+{
+  "rows": 62000,
+  "columns": 21,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "class_balance": {
+    "positives": 21567,
+    "negatives": 40433,
+    "positive_rate": 0.3478548387096774,
+    "imbalance_ratio": 1.8747623684332546
+  },
+  "feature_ranges": {
+    "sex": [
+      0.0,
+      1.0
+    ],
+    "fasting_blood_sugar": [
+      0.0,
+      1.0
+    ],
+    "exercise_induced_angina": [
+      0.0,
+      1.0
+    ],
+    "smoking": [
+      0.0,
+      1.0
+    ],
+    "alcohol_consumption": [
+      0.0,
+      1.0
+    ],
+    "family_history": [
+      0.0,
+      1.0
+    ],
+    "diabetes": [
+      0.0,
+      1.0
+    ],
+    "hypertension": [
+      0.0,
+      1.0
+    ],
+    "previous_mi": [
+      0.0,
+      1.0
+    ],
+    "chest_pain_type": [
+      0.0,
+      3.0
+    ],
+    "rest_ecg": [
+      0.0,
+      2.0
+    ],
+    "st_slope": [
+      0.0,
+      2.0
+    ],
+    "age": [
+      20.0,
+      80.0
+    ],
+    "resting_bp": [
+      85.0,
+      198.0
+    ],
+    "cholesterol": [
+      100.0,
+      409.0
+    ],
+    "max_heart_rate": [
+      50.0,
+      220.0
+    ],
+    "st_depression": [
+      0.0,
+      6.0
+    ],
+    "bmi": [
+      16.0,
+      48.3
+    ],
+    "physical_activity": [
+      0.0,
+      350.0
+    ],
+    "stress_level": [
+      1.0,
+      10.0
+    ]
+  },
+  "rows_outside_schema_range": 0,
+  "top_single_feature_auc": {
+    "exercise_induced_angina": 0.6675810062018281,
+    "age": 0.6657800088833205,
+    "family_history": 0.6196986814881961,
+    "previous_mi": 0.6123600901403342,
+    "max_heart_rate": 0.6108003589157753
+  },
+  "test_rows_identical_to_train_row": 0,
+  "provenance": "Dataset provenance is unverified and the data appear to be synthetic (no missing values or duplicates, smooth distributions). Results describe fit to this dataset only and are not clinical validation."
+}

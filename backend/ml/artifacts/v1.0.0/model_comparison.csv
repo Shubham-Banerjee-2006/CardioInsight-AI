@@ -1,0 +1,11 @@
+model,cv_roc_auc_mean,cv_roc_auc_std,paired_diff_vs_baseline,paired_diff_se,best_params,seconds
+Logistic Regression + L1 feature selection,0.9609068702290863,0.0018376695405605378,1.415539034765878e-05,4.473294378114486e-06,"{""model__C"": 1}",10.7
+Logistic Regression,0.9608927148387387,0.0018397627362231168,0.0,0.0,"{""model__C"": 10}",2.4
+Logistic Regression + engineered features,0.9608795546231648,0.0017973446064944595,-1.3160215573937429e-05,2.3308524294188808e-05,"{""model__C"": 1}",2.2
+CatBoost,0.9597902219879334,0.002087975366479566,-0.0011024928508052366,0.0002446792618920756,"{""model__learning_rate"": 0.1, ""model__l2_leaf_reg"": 5, ""model__depth"": 3}",21.9
+"SVM (RBF, 8k-row subsample)",0.9593363983564552,0.0016615045764089942,-0.001556316482283404,0.00014610943903508973,"{""model__gamma"": 0.01, ""model__C"": 3}",147.8
+XGBoost,0.9580826798200264,0.002170752201558082,-0.0028100350187122646,0.0002698087995060258,"{""model__subsample"": 1.0, ""model__reg_lambda"": 1, ""model__max_depth"": 3, ""model__learning_rate"": 0.1}",11.9
+LightGBM,0.9573572678367629,0.0020154938037266665,-0.003535447001975789,0.0002210649297868516,"{""model__reg_lambda"": 0, ""model__num_leaves"": 15, ""model__min_child_samples"": 20, ""model__learning_rate"": 0.06}",18.2
+HistGradientBoosting,0.9561832046292145,0.0020457024405712084,-0.004709510209524104,0.00030273245550719577,"{""model__max_iter"": 200, ""model__max_depth"": 5, ""model__learning_rate"": 0.1, ""model__l2_regularization"": 0}",449.4
+Random Forest,0.947191720394083,0.002576634763410438,-0.013700994444655622,0.0005465788220662714,"{""model__min_samples_leaf"": 5, ""model__max_depth"": null}",96.6
+Extra Trees,0.9357190333933909,0.0035084639358317687,-0.025173681445347727,0.000890759446292456,"{""model__min_samples_leaf"": 5, ""model__max_depth"": null}",75.5

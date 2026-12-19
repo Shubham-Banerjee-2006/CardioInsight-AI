@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "model_name": "Logistic Regression",
+  "created_at": "2026-12-18T07:30:48.209413+00:00",
+  "decision": "baseline_retained",
+  "classes": [
+    0,
+    1
+  ],
+  "positive_class": 1,
+  "positive_class_meaning": "heart disease present in the training data (heart_disease = 1)",
+  "decision_threshold": 0.44,
+  "calibration": "none",
+  "feature_order": [
+    "sex",
+    "fasting_blood_sugar",
+    "exercise_induced_angina",
+    "smoking",
+    "alcohol_consumption",
+    "family_history",
+    "diabetes",
+    "hypertension",
+    "previous_mi",
+    "chest_pain_type",
+    "rest_ecg",
+    "st_slope",
+    "age",
+    "resting_bp",
+    "cholesterol",
+    "max_heart_rate",
+    "st_depression",
+    "bmi",
+    "physical_activity",
+    "stress_level"
+  ],
+  "random_state": 42,
+  "environment": {
+    "python": "3.13.18",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "training_rows": 49600,
+  "test_rows": 12400,
+  "dataset_note": "Dataset provenance is unverified and the data appear to be synthetic (no missing values or duplicates, smooth distributions). Results describe fit to this dataset only and are not clinical validation.",
+  "quick_run": false
+}
